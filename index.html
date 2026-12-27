@@ -2,434 +2,401 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jinnan (Kenny) Chen</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta name="description" content="Jinnan (Kenny) Chen, AI Engineer at Roblox Foundation AI. Research in computer vision and generative models: 3D generation, human reconstruction, animation and multimodal video.">
+<meta property="og:title" content="Jinnan (Kenny) Chen">
+<meta property="og:description" content="AI Engineer at Roblox Foundation AI. Computer vision and generative models.">
+<meta property="og:image" content="https://jinnan-chen.github.io/media/share.jpg">
+<meta property="og:url" content="https://jinnan-chen.github.io/">
+<link rel="preload" href="media/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  @font-face{
+    font-family:"Mona Sans";src:url(media/fonts/mona-sans.woff2) format("woff2");
+    font-weight:200 900;font-stretch:75% 125%;font-display:swap;
+  }
   :root{
-    --bg:#fbfaf7;
-    --surface:#ffffff;
-    --ink:#1a1a1a;
-    --ink-soft:#4a4a4a;
-    --ink-faint:#8a8580;
-    --accent:#9a3b2e;          /* terracotta */
-    --accent-soft:#c8634f;
-    --line:#e8e3da;
-    --tag:#f0ece3;
-    --maxw:920px;
-    --serif:'Newsreader',Georgia,serif;
-    --sans:'Inter',system-ui,sans-serif;
-    --mono:'JetBrains Mono',monospace;
+    --page:#fff;
+    --ink:#000;
+    --soft:#545762;
+    --line:#d5d8e1;
+    --link:#4545e0;
+    --gutter:clamp(20px,4.4vw,64px);
+    --rail:clamp(170px,19vw,250px);
+    --gap:clamp(28px,4vw,60px);
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    background:var(--bg);
-    color:var(--ink);
-    font-family:var(--sans);
-    font-size:16px;
-    line-height:1.65;
-    -webkit-font-smoothing:antialiased;
-    background-image:radial-gradient(circle at 1px 1px,rgba(0,0,0,.025) 1px,transparent 0);
-    background-size:22px 22px;
-  }
-  a{color:var(--accent);text-decoration:none;transition:color .15s}
-  a:hover{color:var(--accent-soft)}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+  html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+  body{background:var(--page);color:var(--ink);font:400 1rem/1.6 "Mona Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:underline;text-decoration-color:#a9adbb;text-decoration-thickness:1px;text-underline-offset:.22em}
+  a:hover{color:var(--link);text-decoration-color:currentColor}
+  :focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:2px}
+  img,video{display:block;max-width:100%;height:auto}
+  ul{list-style:none}
+  .in{max-width:1360px;margin:0 auto;padding-inline:var(--gutter)}
 
-  /* ---- top nav ---- */
-  nav{
-    position:sticky;top:0;z-index:50;
-    backdrop-filter:blur(10px);
-    background:rgba(251,250,247,.82);
-    border-bottom:1px solid var(--line);
-  }
-  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-  nav .brand{font-family:var(--serif);font-size:1.15rem;font-weight:600;color:var(--ink)}
-  nav .links{display:flex;gap:26px;font-size:.92rem;font-weight:500}
-  nav .links a{color:var(--ink-soft)}
-  nav .links a:hover{color:var(--accent)}
+  /* top bar */
+  .bar{position:sticky;top:0;z-index:5;background:var(--page);border-bottom:1px solid var(--line)}
+  .bar.at-top{border-color:transparent}
+  .bar .in{display:flex;justify-content:space-between;align-items:center;height:64px}
+  .bar .name{font-weight:600;text-decoration:none}
+  .bar.at-top .name{visibility:hidden}
+  .bar nav{display:flex;gap:clamp(18px,2.6vw,36px)}
+  .bar nav a{text-decoration:none;font-weight:500;font-size:.95rem}
 
-  /* ---- hero ---- */
-  header{padding:60px 0 36px}
-  .hero{display:grid;grid-template-columns:200px 1fr;gap:42px;align-items:start}
-  .photo-col{display:flex;flex-direction:column;align-items:center;gap:18px}
-  .photo{
-    width:190px;height:190px;border-radius:8px;object-fit:cover;
-    border:1px solid var(--line);
-    box-shadow:0 10px 30px -12px rgba(0,0,0,.25);
-    background:var(--tag);
-  }
-  .loc{font-size:.85rem;color:var(--ink-faint);display:flex;align-items:center;gap:6px}
-  .socials{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
-  .socials a{color:var(--ink-soft)}
-  .socials a:hover{color:var(--accent)}
-  .socials svg{width:21px;height:21px;display:block}
+  /* intro */
+  .intro{padding-top:clamp(36px,5.4vw,76px)}
+  h1{font-size:clamp(3rem,8.6vw,7.6rem);font-weight:600;font-stretch:116%;line-height:.96;letter-spacing:-.045em;margin-left:-.045em;white-space:nowrap}
+  .intro .row{margin-top:clamp(34px,4.6vw,68px)}
+  .role{font-size:1.4rem;font-weight:600;line-height:1.35;letter-spacing:-.012em}
+  .role small{display:block;font-size:1rem;font-weight:400;letter-spacing:0;color:var(--soft);margin-top:.15em}
+  .contact{display:flex;flex-wrap:wrap;gap:.35em 1.25em;margin:1em 0 1.9em;font-weight:500}
 
-  .bio h1{font-family:var(--serif);font-size:2.5rem;font-weight:600;letter-spacing:-.5px;line-height:1.05;margin-bottom:4px}
-  .bio .han{font-family:var(--serif);color:var(--ink-faint);font-size:1.4rem;font-weight:400}
-  .bio .role{font-size:.98rem;color:var(--ink-soft);margin:10px 0 18px;font-weight:500}
-  .bio p{color:var(--ink-soft);margin-bottom:14px;font-size:.97rem}
-  .bio strong{color:var(--ink);font-weight:600}
-  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-  .pill{
-    font-size:.78rem;font-weight:500;padding:4px 11px;border-radius:20px;
-    background:var(--tag);color:var(--ink-soft);border:1px solid var(--line);
-  }
+  /* sections share one rail */
+  .row{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);column-gap:var(--gap)}
+  main>section+section{padding-top:clamp(56px,8vw,104px)}
+  h2{font-size:1.75rem;font-weight:600;font-stretch:108%;letter-spacing:-.025em;line-height:1.15}
+  .portrait{width:100%;aspect-ratio:1;object-fit:cover}
+  .text{max-width:44rem}
+  .bio p{font-size:1.09rem;line-height:1.68;color:var(--soft)}
+  .bio strong,.bio a{color:var(--ink);font-weight:500}
+  .bio a:hover{color:var(--link)}
+  .bio p+p{margin-top:1.1em}
 
-  /* ---- section ---- */
-  section{padding:30px 0;border-top:1px solid var(--line)}
-  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:24px}
-  .sec-head h2{
-    font-family:var(--serif);font-size:1.5rem;font-weight:600;letter-spacing:-.3px;
-  }
-  .sec-head .rule{flex:1;height:1px;background:var(--line)}
+  .news li{display:grid;grid-template-columns:7.2rem 1fr;padding:.62rem 0;border-top:1px solid var(--line)}
+  .news li:last-child{border-bottom:1px solid var(--line)}
+  .news time{color:var(--soft)}
+  .news strong{font-weight:600}
+  .news summary{cursor:pointer;padding:.9rem 0;font-weight:500;width:max-content;list-style:none;text-decoration:underline;text-decoration-color:#a9adbb;text-decoration-thickness:1px;text-underline-offset:.22em}
+  .news summary::-webkit-details-marker{display:none}
+  .news summary:hover{color:var(--link)}
+  .news details[open] summary .more,.news details:not([open]) summary .less{display:none}
+  .news details[open] ul{margin-bottom:0}
 
-  /* ---- timeline (exp/edu) ---- */
-  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:38px}
-  .tl-block h3{
-    font-family:var(--sans);font-size:.78rem;font-weight:700;letter-spacing:.12em;
-    text-transform:uppercase;color:var(--accent);margin-bottom:16px;
-  }
-  .tl-item{display:flex;gap:14px;padding:10px 0}
-  .tl-logo{
-    width:42px;height:42px;border-radius:8px;flex-shrink:0;
-    background:var(--surface);border:1px solid var(--line);
-    display:flex;align-items:center;justify-content:center;
-    font-family:var(--serif);font-weight:600;color:var(--accent);font-size:1.1rem;
-    overflow:hidden;
-  }
-  .tl-body .org{font-weight:600;font-size:.95rem;color:var(--ink)}
-  .tl-body .det{font-size:.86rem;color:var(--ink-soft)}
-  .tl-body .yr{font-size:.78rem;color:var(--ink-faint);font-family:var(--mono);margin-top:2px}
+  /* publications */
+  .pubs h2{margin-bottom:clamp(28px,3.4vw,44px)}
+  .group{border-top:1px solid var(--ink);padding-top:22px}
+  .group+.group{margin-top:clamp(52px,6vw,84px)}
+  .group h3{font-size:1.09rem;font-weight:600;line-height:1.35;position:sticky;top:86px;align-self:start;text-wrap:balance}
+  .paper{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,11fr);gap:clamp(22px,2.8vw,42px);align-items:start}
+  .paper+.paper{margin-top:clamp(38px,4.4vw,60px)}
+  .fig{border:1px solid var(--line);background:#fff}
+  .fig img,.fig video{width:100%}
+  .paper h4{font-size:1.28rem;font-weight:600;line-height:1.28;letter-spacing:-.012em;text-wrap:pretty}
+  .authors{margin-top:.7em;color:var(--soft);font-size:.97rem;line-height:1.55}
+  .authors strong{color:var(--ink);font-weight:650}
+  .note{font-size:.88rem;color:var(--soft);margin-top:.25em}
+  .venue{margin-top:.8em;font-size:.97rem;line-height:1.45}
+  .venue strong{font-weight:600;margin-right:.35em}
+  .venue span{color:var(--soft)}
+  .links{display:flex;flex-wrap:wrap;gap:.3em 1.2em;margin-top:.7em;font-weight:500;font-size:.97rem}
 
-  /* ---- news ---- */
-  .news{display:flex;flex-direction:column;gap:2px;max-height:none}
-  .news-row{display:flex;gap:16px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
-  .news-row:last-child{border-bottom:none}
-  .news-date{font-family:var(--mono);font-size:.78rem;color:var(--accent);flex-shrink:0;width:92px;padding-top:3px}
-  .news-txt{color:var(--ink-soft)}
-  .news-txt strong{color:var(--ink);font-weight:600}
+  /* service */
+  .service{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+  .service h3{font-size:1.09rem;font-weight:600;padding-bottom:.6rem}
+  .service li{display:grid;grid-template-columns:6.4rem 1fr;padding:.5rem 0;border-top:1px solid var(--line)}
+  .service li span{color:var(--soft)}
 
-  /* ---- publications ---- */
-  .pub-cat{
-    font-family:var(--sans);font-size:.78rem;font-weight:700;letter-spacing:.12em;
-    text-transform:uppercase;color:var(--accent);margin:28px 0 16px;
-    display:flex;align-items:center;gap:10px;
-  }
-  .pub-cat::after{content:"";flex:1;height:1px;background:var(--line)}
-  .pub-cat:first-of-type{margin-top:4px}
-  .pub{
-    display:grid;grid-template-columns:170px 1fr;gap:22px;
-    padding:18px;margin-bottom:8px;border-radius:12px;
-    transition:background .18s,transform .18s;
-  }
-  .pub:hover{background:var(--surface);box-shadow:0 8px 26px -16px rgba(0,0,0,.22);transform:translateY(-1px)}
-  .pub-media{
-    width:170px;aspect-ratio:3/2;border-radius:8px;overflow:hidden;
-    background:var(--tag);border:1px solid var(--line);
-    display:flex;align-items:center;justify-content:center;
-  }
-  .pub-media img,.pub-media video{width:100%;height:100%;object-fit:cover}
-  .pub-media .ph{font-family:var(--serif);color:var(--ink-faint);font-size:.8rem;padding:8px;text-align:center}
-  .pub-title{font-family:var(--serif);font-size:1.12rem;font-weight:600;line-height:1.3;color:var(--ink);margin-bottom:5px}
-  .pub-authors{font-size:.88rem;color:var(--ink-soft);margin-bottom:5px}
-  .pub-authors .me{color:var(--ink);font-weight:700}
-  .pub-venue{font-size:.85rem;color:var(--ink-faint);font-style:italic;margin-bottom:9px}
-  .pub-venue .badge{
-    font-style:normal;font-family:var(--mono);font-size:.72rem;font-weight:500;
-    background:var(--accent);color:#fff;padding:2px 8px;border-radius:5px;margin-left:6px;letter-spacing:.02em;
-  }
-  .pub-venue .hl{font-style:normal;font-weight:600;color:var(--accent-soft)}
-  .pub-links{display:flex;flex-wrap:wrap;gap:8px}
-  .pub-links a{
-    font-size:.78rem;font-weight:500;font-family:var(--mono);
-    padding:3px 10px;border-radius:6px;border:1px solid var(--line);
-    background:var(--surface);color:var(--ink-soft);
-  }
-  .pub-links a:hover{border-color:var(--accent);color:var(--accent);background:#fff}
+  footer{margin-top:clamp(64px,9vw,120px);border-top:1px solid var(--line);color:var(--soft);font-size:.92rem}
+  footer .in{display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:space-between;padding-block:28px 40px}
 
-  /* ---- lists (teaching/service) ---- */
-  .plainlist{list-style:none;display:flex;flex-direction:column;gap:9px}
-  .plainlist li{font-size:.92rem;color:var(--ink-soft);padding-left:20px;position:relative}
-  .plainlist li::before{content:"▸";position:absolute;left:0;color:var(--accent);font-size:.8rem;top:1px}
-  .plainlist li .yr{font-family:var(--mono);font-size:.78rem;color:var(--accent);margin-right:6px}
-
-  footer{padding:36px 0 50px;text-align:center;color:var(--ink-faint);font-size:.82rem;border-top:1px solid var(--line)}
-  footer .mono{font-family:var(--mono)}
-
-  /* reveal animation */
-  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
-  .reveal.in{opacity:1;transform:none}
-
-  @media(max-width:760px){
-    .hero{grid-template-columns:1fr;gap:26px}
-    .photo-col{flex-direction:row;align-items:center;justify-content:flex-start;flex-wrap:wrap}
-    .photo{width:128px;height:128px}
-    .bio h1{font-size:2rem}
-    .twocol{grid-template-columns:1fr;gap:26px}
-    .pub{grid-template-columns:1fr;gap:12px}
-    .pub-media{width:100%;max-width:280px}
-    .news-date{width:78px}
-    nav .links{gap:16px;font-size:.85rem}
+  @media(max-width:860px){
+    .row{grid-template-columns:minmax(0,1fr);row-gap:22px}
+    .portrait{width:min(46vw,200px)}
+    .group h3{position:static}
+    .paper{grid-template-columns:minmax(0,1fr);gap:16px}
+    .service{grid-template-columns:1fr;gap:36px}
   }
+  @media(max-width:640px){
+    h1{font-size:13.4vw}
+    h1 span{display:block}
+  }
+  @media(max-width:480px){
+    .role{font-size:1.2rem}
+    .contact{column-gap:.8em;font-size:.97rem}
+    .bar .name{display:none}
+    .bar .in{justify-content:flex-start}
+    .news li{grid-template-columns:5.6rem 1fr}
+  }
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
-<body>
+<body id="top">
 
-<nav>
-  <div class="wrap">
-    <span class="brand">Jinnan Chen</span>
-    <div class="links">
+<header class="bar at-top">
+  <div class="in">
+    <a class="name" href="#top">Jinnan Chen</a>
+    <nav aria-label="Sections">
       <a href="#about">About</a>
       <a href="#news">News</a>
       <a href="#publications">Publications</a>
-      <a href="#more">More</a>
-    </div>
-  </div>
-</nav>
-
-<header id="about">
-  <div class="wrap">
-    <div class="hero reveal">
-      <div class="photo-col">
-        <img class="photo" src="profile.png" alt="Jinnan Chen">
-        <div class="loc">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.3-7-11a7 7 0 1 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-          California
-        </div>
-        <div class="socials">
-          <a href="mailto:jinnancv@gmail.com" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7L22 6"/></svg></a>
-          <a href="https://scholar.google.com.sg/citations?user=7idMjaQAAAAJ&hl=en" title="Google Scholar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 1 8.5 12 15l9-5.32V16h2V8.5L12 2zM5 13.18v3.32L12 20l7-3.5v-3.32l-7 4.14-7-4.14z"/></svg></a>
-          <a href="https://github.com/jinnan-chen" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.55-1.14-4.55-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9v2.82c0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg></a>
-          <a href="https://www.linkedin.com/in/jinnan-chen-146b2317b/" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 1 0 5 8.5a2.5 2.5 0 0 0-.02-5zM3 9h4v12H3zM9 9h3.8v1.64h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.45 4.78 5.64V21h-4v-5.3c0-1.26-.02-2.9-1.77-2.9-1.77 0-2.04 1.38-2.04 2.8V21H9z"/></svg></a>
-          <a href="https://x.com/jinmelo7" title="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.4 8.46L23.3 22h-6.8l-5.3-6.96L5.13 22H2l7.9-9.05L1.5 2h6.97l4.8 6.34zm-1.2 18h1.9L7.3 4H5.3z"/></svg></a>
-        </div>
-      </div>
-
-      <div class="bio">
-        <h1>Jinnan <span class="han">(Kenny)</span> Chen</h1>
-        <div class="role">AI Engineer · Roblox Foundation AI</div>
-        <p>I received my Ph.D. from the <strong>National University of Singapore</strong> School of Computing in 2025, advised by Prof. <a href="https://www.comp.nus.edu.sg/~leegh/">Gim Hee Lee</a>. Before that I received my B.E. from <strong>Wuhan University</strong> and my M.Eng. from <strong>Nanyang Technological University</strong> (GPA 5.0/5.0), where I was advised by Prof. <a href="https://personal.ntu.edu.sg/exdjiang/">Xudong Jiang</a> and Dr. <a href="https://person.zju.edu.cn/zq">Zheng Qian</a>.</p>
-        <p>My research centers on <strong>Computer Vision</strong> and <strong>Generative Models</strong> — including 3D Generation / Reconstruction / Animation (Mesh, 3DGS, Rigging &amp; Skinning), Multimodal Video Generation (AR &amp; Diffusion), and Unified Understanding–Generation Models. I'm currently an AI Engineer on <strong>Foundation AI at Roblox</strong>, and previously interned at <strong>Hedra Labs</strong>, <strong>Tencent Games</strong>, and <strong>ByteDance AI Lab</strong>.</p>
-        <p>I'm always open to research collaborations and discussions — feel free to reach out by <a href="mailto:jinnancv@gmail.com">email</a>.</p>
-        <div class="pills">
-          <span class="pill">3D Generation</span>
-          <span class="pill">Reconstruction</span>
-          <span class="pill">Gaussian Splatting</span>
-          <span class="pill">Rigging &amp; Skinning</span>
-          <span class="pill">Video Generation</span>
-          <span class="pill">Unified Models</span>
-        </div>
-      </div>
-    </div>
+      <a href="#service">Service</a>
+    </nav>
   </div>
 </header>
 
-<section id="news">
-  <div class="wrap">
-    <div class="sec-head"><h2>News</h2><span class="rule"></span></div>
-    <div class="news reveal">
-      <div class="news-row"><span class="news-date">Jun 2026</span><span class="news-txt">One paper accepted to <strong>ECCV 2026</strong>.</span></div>
-      <div class="news-row"><span class="news-date">May 2026</span><span class="news-txt">Selected as <strong>Silver Reviewer</strong> at ICML 2026.</span></div>
-      <div class="news-row"><span class="news-date">Apr 2026</span><span class="news-txt">One paper accepted to <strong>TIP 2026</strong>.</span></div>
-      <div class="news-row"><span class="news-date">Sep 2025</span><span class="news-txt">One paper accepted to <strong>NeurIPS 2025</strong>.</span></div>
-      <div class="news-row"><span class="news-date">May 2025</span><span class="news-txt">Selected as <strong>Outstanding Reviewer</strong> at CVPR 2025.</span></div>
-      <div class="news-row"><span class="news-date">Apr 2025</span><span class="news-txt"><strong>MAR-3D</strong> selected as <strong>Highlight</strong> at CVPR 2025 (top 3% of submissions).</span></div>
-      <div class="news-row"><span class="news-date">Feb 2025</span><span class="news-txt">Two papers accepted to <strong>CVPR 2025</strong>.</span></div>
-      <div class="news-row"><span class="news-date">Jan 2025</span><span class="news-txt">One paper accepted to <strong>ICLR 2025</strong>.</span></div>
-      <div class="news-row"><span class="news-date">Dec 2024</span><span class="news-txt">One paper accepted to <strong>AAAI 2025</strong>.</span></div>
-      <div class="news-row"><span class="news-date">Oct 2024</span><span class="news-txt">One paper accepted to <strong>WACV 2025</strong>.</span></div>
-      <div class="news-row"><span class="news-date">Jun 2023</span><span class="news-txt">One paper accepted to <strong>ICCV 2023</strong>.</span></div>
-      <div class="news-row"><span class="news-date">Feb 2021</span><span class="news-txt">One paper accepted to <strong>CVPR 2021</strong>.</span></div>
-      <div class="news-row"><span class="news-date">Feb 2020</span><span class="news-txt">One paper accepted to <strong>CVPR 2020</strong>.</span></div>
-    </div>
-  </div>
-</section>
-
-<section id="publications">
-  <div class="wrap">
-    <div class="sec-head"><h2>Selected Publications</h2><span class="rule"></span></div>
-
-    <div class="pub-cat">3D Generation &amp; Texturing</div>
-
-    <div class="pub reveal">
-      <div class="pub-media"><img src="images/Teaser_Muma.png" alt="MuMA" onerror="this.parentNode.innerHTML='<span class=ph>MuMA</span>'"></div>
-      <div>
-        <div class="pub-title">MuMA: 3D PBR Texturing via Multi-Channel Multi-View Generation and Agentic Post-Processing</div>
-        <div class="pub-authors">Lingting Zhu, Jingrui Ye, Runze Zhang, Zeyu Hu, Yingda Yin, Lanjiong Li, <span class="me">Jinnan Chen</span>, Shengju Qian, Xin Wang, Qingmin Liao, Lequan Yu</div>
-        <div class="pub-venue">IEEE Transactions on Image Processing<span class="badge">TIP 2026</span></div>
-        <div class="pub-links"><a href="https://arxiv.org/abs/2503.18461">arXiv</a></div>
+<main>
+  <section class="intro" id="about" aria-label="About">
+    <div class="in">
+      <h1><span>Jinnan</span> <span>(Kenny) Chen</span></h1>
+      <div class="row">
+        <img class="portrait" src="media/portrait.webp" width="835" height="773" alt="Jinnan Chen">
+        <div class="text">
+          <p class="role">AI Engineer, Roblox Foundation AI<small>California</small></p>
+          <p class="contact">
+            <a href="mailto:jinnancv@gmail.com">Email</a>
+            <a href="https://scholar.google.com.sg/citations?user=7idMjaQAAAAJ&amp;hl=en">Google Scholar</a>
+            <a href="https://github.com/jinnan-chen">GitHub</a>
+            <a href="https://www.linkedin.com/in/jinnan-chen-146b2317b/">LinkedIn</a>
+            <a href="https://x.com/jinmelo7">X</a>
+          </p>
+          <div class="bio">
+          <p>I received my Ph.D. from the <strong>National University of Singapore</strong> School of Computing in 2025, advised by Prof. <a href="https://www.comp.nus.edu.sg/~leegh/">Gim Hee Lee</a>. Before that I received my B.E. from <strong>Wuhan University</strong> and my M.Eng. from <strong>Nanyang Technological University</strong> (GPA 5.0/5.0), where I was advised by Prof. <a href="https://personal.ntu.edu.sg/exdjiang/">Xudong Jiang</a> and Dr. <a href="https://person.zju.edu.cn/zq">Zheng Qian</a>.</p>
+          <p>My research centers on <strong>Computer Vision</strong> and <strong>Generative Models</strong> — including 3D Generation / Reconstruction / Animation (Mesh, 3DGS, Rigging &amp; Skinning), Multimodal Video Generation (AR &amp; Diffusion), and Unified Understanding–Generation Models. I'm currently an AI Engineer on <strong>Foundation AI at Roblox</strong>, and previously interned at <strong>Hedra Labs</strong>, <strong>Tencent Games</strong>, and <strong>ByteDance AI Lab</strong>.</p>
+          <p>I'm always open to research collaborations and discussions — feel free to reach out by <a href="mailto:jinnancv@gmail.com">email</a>.</p>
+          </div>
+        </div>
       </div>
     </div>
+  </section>
 
-    <div class="pub reveal">
-      <div class="pub-media"><img src="images/ultrashape.png" alt="UltraShape" onerror="this.parentNode.innerHTML='<span class=ph>UltraShape 1.0</span>'"></div>
+  <section class="news" id="news">
+    <div class="in row">
+      <h2>News</h2>
       <div>
-        <div class="pub-title">UltraShape 1.0: High-Fidelity 3D Shape Generation via Scalable Geometric Refinement</div>
-        <div class="pub-authors">Tanghui Jia, Dongyu Yan, Dehao Hao, Yang Li, Kaiyi Zhang, Xianyi He, Lanjiong Li, <span class="me">Jinnan Chen</span>, Lutao Jiang, Qishen Yin, Long Quan, Ying-Cong Chen, Li Yuan</div>
-        <div class="pub-venue">Technical Report<span class="badge">arXiv 2025</span></div>
-        <div class="pub-links"><a href="https://arxiv.org/abs/2512.21185">arXiv</a><a href="https://pku-yuangroup.github.io/UltraShape-1.0/">Page</a></div>
-      </div>
-    </div>
-
-    <div class="pub reveal">
-      <div class="pub-media"><video src="videos/mar-3d.mov" autoplay muted loop playsinline onerror="this.parentNode.innerHTML='<span class=ph>MAR-3D</span>'"></video></div>
-      <div>
-        <div class="pub-title">MAR-3D: Progressive Masked Auto-regressor for High-Resolution 3D Generation</div>
-        <div class="pub-authors"><span class="me">Jinnan Chen</span>, Lingting Zhu, Zeyu Hu, Shengju Qian, Yugang Chen, Xin Wang, Gim Hee Lee</div>
-        <div class="pub-venue">IEEE/CVF Conference on Computer Vision and Pattern Recognition<span class="badge">CVPR 2025</span> <span class="hl">Highlight</span></div>
-        <div class="pub-links"><a href="https://arxiv.org/abs/2503.20519">arXiv</a><a href="https://jinnan-chen.github.io/projects/MAR-3D/">Page</a><a href="https://github.com/jinnan-chen/MAR-3D">Code</a></div>
-      </div>
-    </div>
-
-    <div class="pub-cat">Human Reconstruction</div>
-
-    <div class="pub reveal">
-      <div class="pub-media"><img src="images/Teaser_Forge4D.png" alt="Forge4D" onerror="this.parentNode.innerHTML='<span class=ph>Forge4D</span>'"></div>
-      <div>
-        <div class="pub-title">Forge4D: Feed-Forward 4D Human Reconstruction and Interpolation from Uncalibrated Sparse Videos</div>
-        <div class="pub-authors">Yingdong Hu*, Yisheng He*†, <span class="me">Jinnan Chen</span>, Weihao Yuan, Kejie Qiu, Zehong Lin, Siyu Zhu, Zilong Dong, Jun Zhang</div>
-        <div class="pub-venue">European Conference on Computer Vision<span class="badge">ECCV 2026</span></div>
-        <div class="pub-links"><a href="https://arxiv.org/abs/2509.24209">arXiv</a><a href="https://zhenliuzju.github.io/huyingdong/Forge4D/">Page</a><a href="https://github.com/zhenliuZJU/Forge4D">Code</a><a href="https://www.bilibili.com/video/BV1uFn1zCExG/">Video</a></div>
-      </div>
-    </div>
-
-    <div class="pub reveal">
-      <div class="pub-media"><video src="videos/close.mp4" autoplay muted loop playsinline onerror="this.parentNode.innerHTML='<span class=ph>CloseApp</span>'"></video></div>
-      <div>
-        <div class="pub-title">Reconstructing Close Human Interaction with Appearance and Proxemics Reasoning</div>
-        <div class="pub-authors">Buzhen Huang, Chen Li, Chongyang Xu, Dongyue Lu, <span class="me">Jinnan Chen</span>, Yangang Wang, Gim Hee Lee</div>
-        <div class="pub-venue">IEEE/CVF Conference on Computer Vision and Pattern Recognition<span class="badge">CVPR 2025</span></div>
-        <div class="pub-links"><a href="https://arxiv.org/abs/2507.02565">arXiv</a><a href="https://www.buzhenhuang.com/works/CloseApp.html">Page</a><a href="https://github.com/boycehbz/CloseApp">Code</a></div>
-      </div>
-    </div>
-
-    <div class="pub reveal">
-      <div class="pub-media"><video src="videos/dihur.mov" autoplay muted loop playsinline onerror="this.parentNode.innerHTML='<span class=ph>DiHuR</span>'"></video></div>
-      <div>
-        <div class="pub-title">DiHuR: Diffusion-Guided Generalizable Human Reconstruction</div>
-        <div class="pub-authors"><span class="me">Jinnan Chen</span>, Chen Li, Gim Hee Lee</div>
-        <div class="pub-venue">IEEE/CVF Winter Conference on Applications of Computer Vision<span class="badge">WACV 2025</span></div>
-        <div class="pub-links"><a href="https://arxiv.org/abs/2411.11903">arXiv</a></div>
-      </div>
-    </div>
-
-    <div class="pub-cat">Gaussian Splatting</div>
-
-    <div class="pub reveal">
-      <div class="pub-media"><video src="videos/hgm.mov" autoplay muted loop playsinline onerror="this.parentNode.innerHTML='<span class=ph>HGM</span>'"></video></div>
-      <div>
-        <div class="pub-title">Generalizable Human Gaussians from Single-View Image</div>
-        <div class="pub-authors"><span class="me">Jinnan Chen</span>, Chen Li, Jianfeng Zhang, Lingting Zhu, Buzhen Huang, Hanlin Chen, Gim Hee Lee</div>
-        <div class="pub-venue">International Conference on Learning Representations<span class="badge">ICLR 2025</span></div>
-        <div class="pub-links"><a href="https://arxiv.org/abs/2406.06050">arXiv</a><a href="https://jinnan-chen.github.io/projects/HGM/">Page</a><a href="https://github.com/jinnan-chen/HGM">Code</a></div>
-      </div>
-    </div>
-
-    <div class="pub reveal">
-      <div class="pub-media"><img src="images/teaser-lig.png" alt="LIG" onerror="this.parentNode.innerHTML='<span class=ph>LIG</span>'"></div>
-      <div>
-        <div class="pub-title">Large Images are Gaussians: High-quality Large Image Representation with Levels of 2D Gaussian Splatting</div>
-        <div class="pub-authors">Lingting Zhu, Guying Lin, <span class="me">Jinnan Chen</span>, Xinjie Zhang, Zhenchao Jin, Zhao Wang, Lequan Yu</div>
-        <div class="pub-venue">AAAI Conference on Artificial Intelligence<span class="badge">AAAI 2025</span></div>
-        <div class="pub-links"><a href="https://arxiv.org/abs/2502.09039">arXiv</a><a href="https://github.com/HKU-MedAI/LIG">Code</a></div>
-      </div>
-    </div>
-
-    <div class="pub-cat">Rigging &amp; Skinning</div>
-
-    <div class="pub reveal">
-      <div class="pub-media"><img src="images/human-motion.gif" alt="Auto-Connect" onerror="this.parentNode.innerHTML='<span class=ph>Auto-Connect</span>'"></div>
-      <div>
-        <div class="pub-title">Auto-Connect: Connectivity-Preserving RigFormer with Direct Preference Optimization</div>
-        <div class="pub-authors">Jingfeng Guo*, Jian Liu*, <span class="me">Jinnan Chen</span>†, Shiwei Mao, Changrong Hu, Puhua Jiang, Junlin Yu, Jing Xu, Qi Liu†, Lixin Xu, Zhuo Chen, Chunchao Guo <em>(† corresponding author)</em></div>
-        <div class="pub-venue">Conference on Neural Information Processing Systems<span class="badge">NeurIPS 2025</span></div>
-        <div class="pub-links"><a href="https://arxiv.org/abs/2506.11430">arXiv</a><a href="https://autoconnectrig.github.io/">Page</a></div>
-      </div>
-    </div>
-
-    <div class="pub reveal">
-      <div class="pub-media"><img src="images/ws3dpt.png" alt="WS3DPT" onerror="this.parentNode.innerHTML='<span class=ph>WS-3DPT</span>'"></div>
-      <div>
-        <div class="pub-title">Weakly-supervised 3D Pose Transfer with Keypoints</div>
-        <div class="pub-authors"><span class="me">Jinnan Chen</span>, Chen Li, Gim Hee Lee</div>
-        <div class="pub-venue">IEEE/CVF International Conference on Computer Vision<span class="badge">ICCV 2023</span></div>
-        <div class="pub-links"><a href="https://arxiv.org/abs/2307.13459">arXiv</a><a href="https://jinnan-chen.github.io/ws3dpt/">Page</a><a href="https://github.com/jinnan-chen/3D-Pose-Transfer">Code</a></div>
-      </div>
-    </div>
-
-    <div class="pub-cat">Early Work · Imaging &amp; Calibration</div>
-
-    <div class="pub reveal">
-      <div class="pub-media"><img src="images/teaser_absorption.png" alt="Reflection Removal" onerror="this.parentNode.innerHTML='<span class=ph>Reflection Removal</span>'"></div>
-      <div>
-        <div class="pub-title">Single Image Reflection Removal with Absorption Effect</div>
-        <div class="pub-authors">Qian Zheng, Boxin Shi, <span class="me">Jinnan Chen</span>, Xudong Jiang, Ling-Yu Duan, Alex C. Kot</div>
-        <div class="pub-venue">IEEE/CVF Conference on Computer Vision and Pattern Recognition<span class="badge">CVPR 2021</span></div>
-        <div class="pub-links"><a href="https://openaccess.thecvf.com/content/CVPR2021/html/Zheng_Single_Image_Reflection_Removal_With_Absorption_Effect_CVPR_2021_paper.html">Paper</a><a href="https://github.com/q-zh/absorption">Code</a></div>
-      </div>
-    </div>
-
-    <div class="pub reveal">
-      <div class="pub-media"><img src="images/teaser_distillation.png" alt="Feature Distillation" onerror="this.parentNode.innerHTML='<span class=ph>Feature Distillation</span>'"></div>
-      <div>
-        <div class="pub-title">Feature Distillation with Guided Adversarial Contrastive Learning</div>
-        <div class="pub-authors">Tao Bai, <span class="me">Jinnan Chen</span>, Jun Zhao, Bihan Wen, Xudong Jiang, Alex Kot</div>
-        <div class="pub-venue">Technical Report<span class="badge">arXiv 2020</span></div>
-        <div class="pub-links"><a href="https://arxiv.org/abs/2009.09922">arXiv</a></div>
-      </div>
-    </div>
-
-    <div class="pub reveal">
-      <div class="pub-media"><img src="images/teaser_glass.png" alt="Plate Glass Calibration" onerror="this.parentNode.innerHTML='<span class=ph>Plate Glass</span>'"></div>
-      <div>
-        <div class="pub-title">What Does Plate Glass Reveal About Camera Calibration?</div>
-        <div class="pub-authors">Qian Zheng, <span class="me">Jinnan Chen</span>, Zhan Lu, Boxin Shi, Xudong Jiang, Kim-Hui Yap, Ling-Yu Duan, Alex C. Kot</div>
-        <div class="pub-venue">IEEE/CVF Conference on Computer Vision and Pattern Recognition<span class="badge">CVPR 2020</span></div>
-        <div class="pub-links"><a href="https://openaccess.thecvf.com/content_CVPR_2020/html/Zheng_What_Does_Plate_Glass_Reveal_About_Camera_Calibration_CVPR_2020_paper.html">Paper</a><a href="https://github.com/q-zh/GlassCalibration">Code</a></div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<section id="more">
-  <div class="wrap">
-    <div class="sec-head"><h2>Teaching &amp; Service</h2><span class="rule"></span></div>
-    <div class="twocol reveal">
-      <div class="tl-block">
-        <h3>Teaching Assistant · NUS</h3>
-        <ul class="plainlist">
-          <li><span class="yr">2022</span>CS5340 — Uncertainty Modelling in AI</li>
-          <li><span class="yr">2022</span>CS5477 — 3D Computer Vision</li>
+        <ul>
+          <li><time>Dec 2026</time><span>One paper accepted to <strong>ICLR 2027</strong>.</span></li>
+          <li><time>Jun 2026</time><span>One paper accepted to <strong>ECCV 2026</strong>.</span></li>
+          <li><time>May 2026</time><span>Selected as <strong>Silver Reviewer</strong> at ICML 2026.</span></li>
+          <li><time>Apr 2026</time><span>One paper accepted to <strong>TIP 2026</strong>.</span></li>
+          <li><time>Sep 2025</time><span>One paper accepted to <strong>NeurIPS 2025</strong>.</span></li>
+          <li><time>May 2025</time><span>Selected as <strong>Outstanding Reviewer</strong> at CVPR 2025.</span></li>
         </ul>
-      </div>
-      <div class="tl-block">
-        <h3>Reviewer</h3>
-        <ul class="plainlist">
-          <li>CVPR 2024 – 2026 · ICCV 2025 · ECCV 2026</li>
-          <li>NeurIPS 2024 – 2025 · ICLR 2025 – 2026</li>
-          <li>ICML 2025 – 2026 · AISTATS 2025 – 2026</li>
-          <li>AAAI 2026 · TMLR</li>
-        </ul>
+        <details>
+          <summary><span class="more">Show 8 earlier items</span><span class="less">Hide earlier items</span></summary>
+          <ul>
+          <li><time>Apr 2025</time><span><strong>MAR-3D</strong> selected as <strong>Highlight</strong> at CVPR 2025 (top 3% of submissions).</span></li>
+          <li><time>Feb 2025</time><span>Two papers accepted to <strong>CVPR 2025</strong>.</span></li>
+          <li><time>Jan 2025</time><span>One paper accepted to <strong>ICLR 2025</strong>.</span></li>
+          <li><time>Dec 2024</time><span>One paper accepted to <strong>AAAI 2025</strong>.</span></li>
+          <li><time>Oct 2024</time><span>One paper accepted to <strong>WACV 2025</strong>.</span></li>
+          <li><time>Jun 2023</time><span>One paper accepted to <strong>ICCV 2023</strong>.</span></li>
+          <li><time>Feb 2021</time><span>One paper accepted to <strong>CVPR 2021</strong>.</span></li>
+          <li><time>Feb 2020</time><span>One paper accepted to <strong>CVPR 2020</strong>.</span></li>
+          </ul>
+        </details>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <section class="pubs" id="publications">
+    <div class="in">
+      <h2>Selected publications</h2>
+      <div class="row group">
+        <h3>Multimodal agents</h3>
+        <div>
+          <article class="paper" id="omnipersona">
+            <div class="fig"><img src="media/omnipersona.webp" width="1100" height="743" alt="Two conversation examples, each showing the user, the ground-truth agent and the generated agent" loading="lazy"></div>
+            <div>
+              <h4>OmniPersona: Persona-Embodied Agents for Multimodal Conversation Interaction</h4>
+              <p class="authors">Weiqiang Wang, Yubo Huang, <strong>Jinnan Chen</strong>†, Yi Zhang, Qianyi Wu, Yiren Song, Boying Li, Sanghoon Lee, Qiuhong Ke†, Jianfei Cai</p>
+              <p class="note">† Corresponding author</p>
+              <p class="venue"><strong>ICLR 2027</strong> <span>International Conference on Learning Representations</span></p>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="row group">
+        <h3>3D generation and texturing</h3>
+        <div>
+          <article class="paper" id="muma">
+            <div class="fig"><img src="media/muma.webp" width="1100" height="611" alt="An untextured cat mesh turned into a textured one" loading="lazy"></div>
+            <div>
+              <h4>MuMA: 3D PBR Texturing via Multi-Channel Multi-View Generation and Agentic Post-Processing</h4>
+              <p class="authors">Lingting Zhu, Jingrui Ye, Runze Zhang, Zeyu Hu, Yingda Yin, Lanjiong Li, <strong>Jinnan Chen</strong>, Shengju Qian, Xin Wang, Qingmin Liao, Lequan Yu</p>
+              <p class="venue"><strong>TIP 2026</strong> <span>IEEE Transactions on Image Processing</span></p>
+              <p class="links"><a href="https://arxiv.org/abs/2503.18461">arXiv</a></p>
+            </div>
+          </article>
+          <article class="paper" id="ultrashape">
+            <div class="fig"><img src="media/ultrashape.webp" width="1100" height="617" alt="A crowd of generated characters, buildings and vehicles" loading="lazy"></div>
+            <div>
+              <h4>UltraShape 1.0: High-Fidelity 3D Shape Generation via Scalable Geometric Refinement</h4>
+              <p class="authors">Tanghui Jia, Dongyu Yan, Dehao Hao, Yang Li, Kaiyi Zhang, Xianyi He, Lanjiong Li, <strong>Jinnan Chen</strong>, Lutao Jiang, Qishen Yin, Long Quan, Ying-Cong Chen, Li Yuan</p>
+              <p class="venue"><strong>arXiv 2025</strong> <span>Technical Report</span></p>
+              <p class="links"><a href="https://arxiv.org/abs/2512.21185">arXiv</a><a href="https://pku-yuangroup.github.io/UltraShape-1.0/">Page</a></p>
+            </div>
+          </article>
+          <article class="paper" id="mar-3d">
+            <div class="fig"><video src="media/mar-3d.mp4" poster="media/mar-3d.webp" width="960" height="734" muted loop playsinline preload="none" aria-label="Input images above their generated, rotating 3D shapes"></video></div>
+            <div>
+              <h4>MAR-3D: Progressive Masked Auto-regressor for High-Resolution 3D Generation</h4>
+              <p class="authors"><strong>Jinnan Chen</strong>, Lingting Zhu, Zeyu Hu, Shengju Qian, Yugang Chen, Xin Wang, Gim Hee Lee</p>
+              <p class="venue"><strong>CVPR 2025 Highlight</strong> <span>IEEE/CVF Conference on Computer Vision and Pattern Recognition</span></p>
+              <p class="links"><a href="https://arxiv.org/abs/2503.20519">arXiv</a><a href="https://jinnan-chen.github.io/projects/MAR-3D/">Page</a><a href="https://github.com/jinnan-chen/MAR-3D">Code</a></p>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="row group">
+        <h3>Human reconstruction</h3>
+        <div>
+          <article class="paper" id="forge4d">
+            <div class="fig"><img src="media/forge4d.webp" width="1100" height="419" alt="Sparse input views turned into a free-viewpoint, metric-scale human" loading="lazy"></div>
+            <div>
+              <h4>Forge4D: Feed-Forward 4D Human Reconstruction and Interpolation from Uncalibrated Sparse Videos</h4>
+              <p class="authors">Yingdong Hu*, Yisheng He*†, <strong>Jinnan Chen</strong>, Weihao Yuan, Kejie Qiu, Zehong Lin, Siyu Zhu, Zilong Dong, Jun Zhang</p>
+              <p class="venue"><strong>ECCV 2026</strong> <span>European Conference on Computer Vision</span></p>
+              <p class="links"><a href="https://arxiv.org/abs/2509.24209">arXiv</a><a href="https://zhenliuzju.github.io/huyingdong/Forge4D/">Page</a><a href="https://github.com/zhenliuZJU/Forge4D">Code</a><a href="https://www.bilibili.com/video/BV1uFn1zCExG/">Video</a></p>
+            </div>
+          </article>
+          <article class="paper" id="close">
+            <div class="fig"><video src="media/close.mp4" poster="media/close.webp" width="960" height="516" muted loop playsinline preload="none" aria-label="Two people on a beach with reconstructed body meshes"></video></div>
+            <div>
+              <h4>Reconstructing Close Human Interaction with Appearance and Proxemics Reasoning</h4>
+              <p class="authors">Buzhen Huang, Chen Li, Chongyang Xu, Dongyue Lu, <strong>Jinnan Chen</strong>, Yangang Wang, Gim Hee Lee</p>
+              <p class="venue"><strong>CVPR 2025</strong> <span>IEEE/CVF Conference on Computer Vision and Pattern Recognition</span></p>
+              <p class="links"><a href="https://arxiv.org/abs/2507.02565">arXiv</a><a href="https://www.buzhenhuang.com/works/CloseApp.html">Page</a><a href="https://github.com/boycehbz/CloseApp">Code</a></p>
+            </div>
+          </article>
+          <article class="paper" id="dihur">
+            <div class="fig"><video src="media/dihur.mp4" poster="media/dihur.webp" width="960" height="378" muted loop playsinline preload="none" aria-label="Input frames beside rotating reconstructed human meshes"></video></div>
+            <div>
+              <h4>DiHuR: Diffusion-Guided Generalizable Human Reconstruction</h4>
+              <p class="authors"><strong>Jinnan Chen</strong>, Chen Li, Gim Hee Lee</p>
+              <p class="venue"><strong>WACV 2025</strong> <span>IEEE/CVF Winter Conference on Applications of Computer Vision</span></p>
+              <p class="links"><a href="https://arxiv.org/abs/2411.11903">arXiv</a></p>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="row group">
+        <h3>Gaussian splatting</h3>
+        <div>
+          <article class="paper" id="hgm">
+            <div class="fig"><video src="media/hgm.mp4" poster="media/hgm.webp" width="960" height="760" muted loop playsinline preload="none" aria-label="Rotating 3D humans reconstructed from single images"></video></div>
+            <div>
+              <h4>Generalizable Human Gaussians from Single-View Image</h4>
+              <p class="authors"><strong>Jinnan Chen</strong>, Chen Li, Jianfeng Zhang, Lingting Zhu, Buzhen Huang, Hanlin Chen, Gim Hee Lee</p>
+              <p class="venue"><strong>ICLR 2025</strong> <span>International Conference on Learning Representations</span></p>
+              <p class="links"><a href="https://arxiv.org/abs/2406.06050">arXiv</a><a href="https://jinnan-chen.github.io/projects/HGM/">Page</a><a href="https://github.com/jinnan-chen/HGM">Code</a></p>
+            </div>
+          </article>
+          <article class="paper" id="lig">
+            <div class="fig"><img src="media/lig.webp" width="1100" height="466" alt="A city photo fitted by two levels of 2D Gaussians" loading="lazy"></div>
+            <div>
+              <h4>Large Images are Gaussians: High-quality Large Image Representation with Levels of 2D Gaussian Splatting</h4>
+              <p class="authors">Lingting Zhu, Guying Lin, <strong>Jinnan Chen</strong>, Xinjie Zhang, Zhenchao Jin, Zhao Wang, Lequan Yu</p>
+              <p class="venue"><strong>AAAI 2025</strong> <span>AAAI Conference on Artificial Intelligence</span></p>
+              <p class="links"><a href="https://arxiv.org/abs/2502.09039">arXiv</a><a href="https://github.com/HKU-MedAI/LIG">Code</a></p>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="row group">
+        <h3>Rigging and skinning</h3>
+        <div>
+          <article class="paper" id="auto-connect">
+            <div class="fig"><video src="media/auto-connect.mp4" poster="media/auto-connect.webp" width="600" height="600" muted loop playsinline preload="none" aria-label="A rigged character playing a motion"></video></div>
+            <div>
+              <h4>Auto-Connect: Connectivity-Preserving RigFormer with Direct Preference Optimization</h4>
+              <p class="authors">Jingfeng Guo*, Jian Liu*, <strong>Jinnan Chen</strong>†, Shiwei Mao, Changrong Hu, Puhua Jiang, Junlin Yu, Jing Xu, Qi Liu†, Lixin Xu, Zhuo Chen, Chunchao Guo</p>
+              <p class="note">† Corresponding author</p>
+              <p class="venue"><strong>NeurIPS 2025</strong> <span>Conference on Neural Information Processing Systems</span></p>
+              <p class="links"><a href="https://arxiv.org/abs/2506.11430">arXiv</a><a href="https://autoconnectrig.github.io/">Page</a></p>
+            </div>
+          </article>
+          <article class="paper" id="ws3dpt">
+            <div class="fig"><img src="media/ws3dpt.webp" width="1100" height="626" alt="One source character deformed into four target poses" loading="lazy"></div>
+            <div>
+              <h4>Weakly-supervised 3D Pose Transfer with Keypoints</h4>
+              <p class="authors"><strong>Jinnan Chen</strong>, Chen Li, Gim Hee Lee</p>
+              <p class="venue"><strong>ICCV 2023</strong> <span>IEEE/CVF International Conference on Computer Vision</span></p>
+              <p class="links"><a href="https://arxiv.org/abs/2307.13459">arXiv</a><a href="https://jinnan-chen.github.io/ws3dpt/">Page</a><a href="https://github.com/jinnan-chen/3D-Pose-Transfer">Code</a></p>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="row group">
+        <h3>Early work: imaging and calibration</h3>
+        <div>
+          <article class="paper" id="absorption">
+            <div class="fig"><img src="media/absorption.webp" width="1100" height="660" alt="Light passing through glass, splitting into reflection and transmission" loading="lazy"></div>
+            <div>
+              <h4>Single Image Reflection Removal with Absorption Effect</h4>
+              <p class="authors">Qian Zheng, Boxin Shi, <strong>Jinnan Chen</strong>, Xudong Jiang, Ling-Yu Duan, Alex C. Kot</p>
+              <p class="venue"><strong>CVPR 2021</strong> <span>IEEE/CVF Conference on Computer Vision and Pattern Recognition</span></p>
+              <p class="links"><a href="https://openaccess.thecvf.com/content/CVPR2021/html/Zheng_Single_Image_Reflection_Removal_With_Absorption_Effect_CVPR_2021_paper.html">Paper</a><a href="https://github.com/q-zh/absorption">Code</a></p>
+            </div>
+          </article>
+          <article class="paper" id="distillation">
+            <div class="fig"><img src="media/distillation.webp" width="1100" height="709" alt="Teacher and student networks mapped to a shared embedding" loading="lazy"></div>
+            <div>
+              <h4>Feature Distillation with Guided Adversarial Contrastive Learning</h4>
+              <p class="authors">Tao Bai, <strong>Jinnan Chen</strong>, Jun Zhao, Bihan Wen, Xudong Jiang, Alex Kot</p>
+              <p class="venue"><strong>arXiv 2020</strong> <span>Technical Report</span></p>
+              <p class="links"><a href="https://arxiv.org/abs/2009.09922">arXiv</a></p>
+            </div>
+          </article>
+          <article class="paper" id="glass">
+            <div class="fig"><img src="media/glass.webp" width="1100" height="689" alt="Glass, camera and image-plane geometry used for calibration" loading="lazy"></div>
+            <div>
+              <h4>What Does Plate Glass Reveal About Camera Calibration?</h4>
+              <p class="authors">Qian Zheng, <strong>Jinnan Chen</strong>, Zhan Lu, Boxin Shi, Xudong Jiang, Kim-Hui Yap, Ling-Yu Duan, Alex C. Kot</p>
+              <p class="venue"><strong>CVPR 2020</strong> <span>IEEE/CVF Conference on Computer Vision and Pattern Recognition</span></p>
+              <p class="links"><a href="https://openaccess.thecvf.com/content_CVPR_2020/html/Zheng_What_Does_Plate_Glass_Reveal_About_Camera_Calibration_CVPR_2020_paper.html">Paper</a><a href="https://github.com/q-zh/GlassCalibration">Code</a></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="service">
+    <div class="in row">
+      <h2>Teaching and service</h2>
+      <div class="service">
+        <div>
+          <h3>Teaching assistant, NUS</h3>
+          <ul>
+            <li>CS5340<span>Uncertainty Modelling in AI, 2022</span></li>
+            <li>CS5477<span>3D Computer Vision, 2022</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Reviewer</h3>
+          <ul>
+            <li>CVPR<span>2024–2026</span></li>
+            <li>ICCV<span>2025</span></li>
+            <li>ECCV<span>2026</span></li>
+            <li>NeurIPS<span>2024–2025</span></li>
+            <li>ICLR<span>2025–2026</span></li>
+            <li>ICML<span>2025–2026</span></li>
+            <li>AISTATS<span>2025–2026</span></li>
+            <li>AAAI<span>2026</span></li>
+            <li>TMLR<span></span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
 
 <footer>
-  <div class="wrap">
-    <p>© 2026 Jinnan (Kenny) Chen · <span class="mono">jinnancv@gmail.com</span></p>
-    <p style="margin-top:6px">Last updated June 2026</p>
+  <div class="in">
+    <span>© 2026 Jinnan (Kenny) Chen</span>
+    <a href="mailto:jinnancv@gmail.com">jinnancv@gmail.com</a>
+    <span>Last updated December 2026</span>
   </div>
 </footer>
 
 <script>
-  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});
-  document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(Math.min(i,6)*40)+'ms';io.observe(el)});
+  const bar=document.querySelector('.bar');
+  new IntersectionObserver(e=>bar.classList.toggle('at-top',e[0].isIntersecting),{rootMargin:'-65px 0px 0px'}).observe(document.querySelector('h1'));
+  // videos load and play only while on screen; with reduced motion they wait for a click
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const io=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:on})=>on?v.play().catch(()=>{v.controls=true}):v.pause()),{threshold:.25});
+  document.querySelectorAll('video').forEach(v=>calm?v.controls=true:io.observe(v));
 </script>
 </body>
 </html>
